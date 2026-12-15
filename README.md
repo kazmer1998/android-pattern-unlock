@@ -5,6 +5,7 @@ Unlock Android 11 pattern login with dead touch&amp;screen
 # Blind Android Pattern Unlock & Data Recovery via USB OTG (`scrcpy --otg`)
 
 Recover data from an Android phone (verified on **Xiaomi Mi 9 Lite / MIUI**, `1080 × 2340`) with a dead display and non-working touchscreen when **USB debugging is already enabled** (`unauthorized` in `adb devices`).
+*Best to have a working phone (same type and brand) to verify the exact inputs.*
 
 ---
 
