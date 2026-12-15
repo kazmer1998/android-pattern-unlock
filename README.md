@@ -41,7 +41,7 @@ Recover data from an Android phone (verified on **Xiaomi Mi 9 Lite / MIUI**, `10
 ## 📜 Scripts
 
 ### Script 1: `unlock_pattern-and-enable_mtp.py` (Pattern Unlock + Enable File Transfer / MTP)
-Edit the `moves` list to match your own `3 × 3` pattern (`1` = top-left, `5` = center, `9` = bottom-right). The sanitized example below traces **`5 → 2 → 3 → 6 → 9 → 8`**, then sends **`Up → Up → Up → Down → Space`** to switch USB mode to File Transfer (MTP).
+Edit the `moves` list to match your own `3 × 3` pattern (`1` = top-left, `5` = center, `9` = bottom-right). The sanitized example attached traces **`5 → 4 → 7 → 1 → 8 → 2`**, then sends **`Up → Up → Up → Down → Space`** to switch USB mode to File Transfer (MTP).
 
 ---
 
