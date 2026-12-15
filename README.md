@@ -53,11 +53,17 @@ pydirectinput.PAUSE = 0.005
 SCRCPY_PATH = os.path.expanduser(r"~\Desktop\scrcpy-win64-v5.0.1\scrcpy.exe")
 
 # Calibrated for 1080 x 2340 MIUI lockscreen (with 3-button navigation bar)
-SCALE = 1.0
-STEP_X = int(143 * SCALE)
-STEP_Y = int(155 * SCALE)
-OFFSET_X = int(189 * SCALE)   # Dot 5 (Center X)
-OFFSET_Y = int(332 * SCALE)   # Dot 5 (Center Y from bottom)
+SCALE = 0.62
+
+STEP_X = int(230 * SCALE)
+STEP_Y = int(250 * SCALE)
+''' Other Mi9 loved this one
+OFFSET_X = int(305 * SCALE)   # Dot 5 (Center X)
+OFFSET_Y = int(535 * SCALE)   # Dot 5 (Center Y from bottom)
+'''
+OFFSET_X = int(315 * SCALE)   # Dot 5 (Center X)
+OFFSET_Y = int(545 * SCALE)   # Dot 5 (Center Y from bottom)
+
 
 def smooth_move(dx, dy, steps=15, delay=0.005):
     """Splits relative movements into small packets (< 127 units) to avoid USB HID clamping."""
@@ -93,13 +99,24 @@ time.sleep(0.15)
 pydirectinput.mouseDown()
 time.sleep(0.1)
 
+''' Other Mi9 loved this one
 moves = [
-    (0, -STEP_Y),            # 5 -> 2 (Up 1)
-    (STEP_X, 0),             # 2 -> 3 (Right 1)
-    (0, STEP_Y),             # 3 -> 6 (Down 1)
-    (0, STEP_Y),             # 6 -> 9 (Down 1)
-    (-STEP_X, 0),            # 9 -> 8 (Left 1)
+    (-STEP_X-10, 0),            # 5 -> 4
+    (0, STEP_Y+20),             # 4 -> 7
+    (0, -2 * STEP_Y),        # 7 -> 1
+    (STEP_X-30, 2 * STEP_Y),    # 1 -> 8
+    (0, -2 * STEP_Y),        # 8 -> 2
 ]
+'''
+
+moves = [
+    (-STEP_X-10, 0),            # 5 -> 4
+    (0, STEP_Y+20),             # 4 -> 7
+    (0, -2 * STEP_Y),        # 7 -> 1
+    (STEP_X-30, 2 * STEP_Y),    # 1 -> 8
+    (0, -2 * STEP_Y),        # 8 -> 2
+]
+
 
 for dx, dy in moves:
     smooth_move(dx, dy, steps=10, delay=0.006)
@@ -171,9 +188,15 @@ for i in range(4, 0, -1):
     print(f"Sending Tab -> Tab -> Enter in {i}...")
     time.sleep(1)
 
+''' Other Mi9 loved this one
 for key in ['tab', 'tab', 'enter']:
     pydirectinput.press(key)
-    time.sleep(0.25)
+    time.sleep(1)
+'''
+
+for key in ['tab', 'tab', 'tab', 'enter']:
+    pydirectinput.press(key)
+    time.sleep(1)
 
 print("5. Close the scrcpy --otg window now to verify ADB status...")
 proc.wait()
